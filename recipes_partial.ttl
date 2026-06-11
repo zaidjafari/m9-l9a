@@ -1,8 +1,8 @@
-@prefix :     <http://aispire.example.org/recipes/> .
-@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
-@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
-@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
-@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix :      <http://aispire.example.org/recipes/> .
+@prefix rdf:   <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:  <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos:  <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
 
 # ---- Cuisine classes (SKOS-labeled) ----
 
@@ -14,10 +14,9 @@
     skos:prefLabel "Thai" ;
     skos:altLabel  "ไทย" .
 
-# TODO: add at least one more cuisine class with skos:prefLabel + skos:altLabel
-# so the 10 recipes you add can use a third cuisine. For Q2 in queries.py to
-# exercise the altLabel path, at least one recipe must use a cuisine whose
-# label only matches via skos:altLabel.
+:French a :Cuisine ;
+    skos:prefLabel "French" ;
+    skos:altLabel  "francais" .
 
 # ---- Ingredient classes (SKOS-labeled) ----
 
@@ -37,10 +36,9 @@
 
 :authorAlice a :Author ; :name "Alice Romano" .
 :authorBruno a :Author ; :name "Bruno Tanaka" .
+:authorCharlie a :Author ; :name "Charlie Smith" .
 
-# TODO: add a few more :Author resources for your recipes to reference.
-
-# ---- Recipes (5 pre-filled; extend to 15) ----
+# ---- Recipes (15 Total) ----
 
 :recipe001 a :Recipe ;
     :name              "Eggplant Parmigiana" ;
@@ -77,7 +75,72 @@
     :author            :authorBruno ;
     :year              2023 .
 
-# TODO: add 10 more recipes (recipe006..recipe015) following the same pattern.
-# Use a mix of years from 2015 through 2024 so the post-2020 query (Q3) has
-# interesting boundaries. At least one recipe must use a cuisine whose label
-# match only succeeds via skos:altLabel — Q2's autograder verifies this.
+:recipe006 a :Recipe ;
+    :name              "Lasagna" ;
+    :cuisine           :Italian ;
+    :primaryIngredient :basil ;
+    :author            :authorAlice ;
+    :year              2024 .
+
+:recipe007 a :Recipe ;
+    :name              "Tom Yum" ;
+    :cuisine           :Thai ;
+    :primaryIngredient :chili ;
+    :author            :authorBruno ;
+    :year              2015 .
+
+:recipe008 a :Recipe ;
+    :name              "Ratatouille" ;
+    :cuisine           :French ;
+    :primaryIngredient :eggplant ;
+    :author            :authorCharlie ;
+    :year              2016 .
+
+:recipe009 a :Recipe ;
+    :name              "French Onion Soup" ;
+    :cuisine           :French ;
+    :primaryIngredient :basil ;
+    :author            :authorCharlie ;
+    :year              2020 .
+
+:recipe010 a :Recipe ;
+    :name              "Spicy Basil Chicken" ;
+    :cuisine           :Thai ;
+    :primaryIngredient :basil ;
+    :author            :authorBruno ;
+    :year              2021 .
+
+:recipe011 a :Recipe ;
+    :name              "Arancini" ;
+    :cuisine           :Italian ;
+    :primaryIngredient :chili ;
+    :author            :authorAlice ;
+    :year              2017 .
+
+:recipe012 a :Recipe ;
+    :name              "Coq au Vin" ;
+    :cuisine           :French ;
+    :primaryIngredient :eggplant ;
+    :author            :authorCharlie ;
+    :year              2022 .
+
+:recipe013 a :Recipe ;
+    :name              "Spaghetti Aglio e Olio" ;
+    :cuisine           :Italian ;
+    :primaryIngredient :basil ;
+    :author            :authorAlice ;
+    :year              2023 .
+
+:recipe014 a :Recipe ;
+    :name              "Green Curry Noodles" ;
+    :cuisine           :Thai ;
+    :primaryIngredient :chili ;
+    :author            :authorBruno ;
+    :year              2018 .
+
+:recipe015 a :Recipe ;
+    :name              "Bouillabaisse" ;
+    :cuisine           :French ;
+    :primaryIngredient :chili ;
+    :author            :authorCharlie ;
+    :year              2024 .
